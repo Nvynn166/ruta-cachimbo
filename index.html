@@ -48,64 +48,18 @@
     position: relative;
     overflow-x: hidden;
   }
-
-  /* ===== FONDO ANIMADO CON LUCES ===== */
-  .bg-animado {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-    filter: blur(80px);
+  body::before, body::after {
+    content: ""; position: fixed; pointer-events: none; z-index: 0;
+    border-radius: 50%; filter: blur(120px); opacity: .55;
   }
-
-  .bg-animado div {
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0.5;
-    mix-blend-mode: screen;
-  }
-
-  .bg-animado div:nth-child(1) {
-    width: 600px; height: 600px; top: -10%; left: -10%;
+  body::before {
+    width: 500px; height: 500px; top: -150px; left: -100px;
     background: radial-gradient(circle, var(--c-purple) 0%, transparent 70%);
-    animation: flotar 8s infinite alternate ease-in-out;
   }
-
-  .bg-animado div:nth-child(2) {
-    width: 700px; height: 700px; bottom: -20%; right: -10%;
+  body::after {
+    width: 600px; height: 600px; bottom: -200px; right: -150px;
     background: radial-gradient(circle, var(--c-cyan) 0%, transparent 70%);
-    animation: flotar 12s infinite alternate-reverse ease-in-out;
-    animation-delay: -2s;
   }
-
-  .bg-animado div:nth-child(3) {
-    width: 500px; height: 500px; top: 40%; left: 30%;
-    background: radial-gradient(circle, var(--c-green) 0%, transparent 70%);
-    animation: flotar 10s infinite alternate ease-in-out;
-    animation-delay: -4s;
-  }
-
-  .bg-animado div:nth-child(4) {
-    width: 400px; height: 400px; bottom: 10%; left: 10%;
-    background: radial-gradient(circle, var(--c-yellow) 0%, transparent 70%);
-    animation: flotar 9s infinite alternate-reverse ease-in-out;
-    animation-delay: -1s;
-  }
-
-  .bg-animado div:nth-child(5) {
-    width: 450px; height: 450px; top: 10%; right: 20%;
-    background: radial-gradient(circle, var(--c-red) 0%, transparent 70%);
-    animation: flotar 11s infinite alternate ease-in-out;
-    animation-delay: -5s;
-  }
-
-  @keyframes flotar {
-    0% { transform: translate(0, 0) scale(0.8); opacity: 0.3; }
-    50% { opacity: 0.6; }
-    100% { transform: translate(40px, -40px) scale(1.2); opacity: 0.7; }
-  }
-  /* ==================================== */
 
   h1, h2, h3, h4 { 
     font-family: "Press Start 2P", monospace; 
@@ -114,6 +68,7 @@
     letter-spacing: -0.02em; 
     text-transform: uppercase;
   }
+  
   a { color: var(--c-cyan); }
   button { font: inherit; cursor: pointer; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
@@ -123,7 +78,6 @@
     color: #0a0a10; font-size: 12px; text-align: center; padding: 7px 16px; font-weight: 700;
     letter-spacing: .03em;
     font-family: "Inter", sans-serif;
-    position: relative; z-index: 1;
   }
 
   header {
@@ -140,6 +94,7 @@
     display: grid; place-items: center; box-shadow: 0 4px 20px rgba(168,85,247,0.4);
   }
   .logo-mark svg { width: 22px; height: 22px; }
+  
   .logo b { 
     font-family: "Press Start 2P", monospace; 
     font-size: 14px; 
@@ -193,6 +148,7 @@
     -webkit-mask-image: radial-gradient(circle, black 60%, transparent 75%);
     mask-image: radial-gradient(circle, black 60%, transparent 75%);
   }
+  
   .header-logo {
     height: 38px;
     width: 38px;
@@ -202,6 +158,7 @@
     -webkit-mask-image: radial-gradient(circle, black 50%, transparent 75%);
     mask-image: radial-gradient(circle, black 50%, transparent 75%);
   }
+
   @keyframes rotate-pulse {
     0% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.5)); }
     50% { transform: scale(1.05) rotate(180deg); filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.8)); }
@@ -215,6 +172,7 @@
     text-transform: uppercase;
     font-family: "Press Start 2P", monospace;
   }
+  
   .page-head { margin-bottom: 28px; }
   .page-head h2 { font-size: clamp(18px, 3vw, 28px); font-weight: 900; margin: 12px 0 10px; }
   .page-head p { color: var(--ink-2); margin: 0; max-width: 680px; }
@@ -295,6 +253,7 @@
     font-family: "Inter", sans-serif;
   }
   .code-input-wrap input:focus { outline: none; border-color: var(--c-green); box-shadow: 0 0 0 3px rgba(74,222,128,0.18); }
+  
   .code-input-wrap button {
     background: linear-gradient(135deg, var(--c-green), var(--c-green-2));
     color: #0a0a10; border: 0; border-radius: 14px;
@@ -404,8 +363,9 @@
     background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 12px; font-size: 14px;
     transition: background .15s, border-color .15s;
     font-family: "Inter", sans-serif;
+    cursor: pointer;
   }
-  .files li:hover { background: rgba(255,255,255,0.07); border-color: var(--line-strong); }
+  .files li:hover { background: rgba(255,255,255,0.08); border-color: var(--line-strong); transform: translateX(4px); }
   .files li svg { width: 18px; height: 18px; color: var(--acc, var(--c-cyan)); flex: none; }
   .files li span.n { margin-left: auto; color: var(--ink-2); font-size: 12.5px; }
   .course footer { font-size: 12.5px; color: var(--ink-2); border-top: 1px dashed var(--line); padding-top: 12px; font-family: "Inter", sans-serif;}
@@ -476,23 +436,7 @@
   .steps input:checked + label b { text-decoration: line-through; color: var(--ink-2); }
   @media (max-width: 520px) { details.guide summary .prog { display: none; } }
 
-  .guide-block { margin-bottom: 32px; }
-  .guide-block-title {
-    font-size: 12px;
-    font-weight: 900;
-    color: var(--c-red);
-    margin-bottom: 6px;
-    font-family: "Press Start 2P", monospace;
-    line-height: 1.5;
-  }
-  .guide-block-desc {
-    color: var(--ink-2);
-    font-size: 14px;
-    margin: 0 0 16px;
-    font-family: "Inter", sans-serif;
-  }
-  .guide-block .guide { margin-bottom: 12px; }
-
+  /* CAMPUS DINÁMICO */
   .campus { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; align-items: start; }
   @media (max-width: 860px) { .campus { grid-template-columns: 1fr; } }
   .map-panel { padding: 20px; min-height: 300px; display: flex; flex-direction: column; }
@@ -665,20 +609,34 @@
   :focus-visible { outline: 2px solid var(--c-cyan); outline-offset: 2px; }
   .pin:focus:not(:focus-visible) { outline: none; }
 
-  /* Estilos extra para tarjetas de anuncios */
-  .anuncio-card img { width: 100%; border-radius: 12px; margin-bottom: 12px; display: block; object-fit: cover; }
+  /* Estilos para el Modal del PDF */
+  #pdf-modal {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(8,8,12,0.85); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .pdf-modal-content {
+    background: var(--surface-solid); border: 1px solid var(--line-strong);
+    border-radius: 24px; width: 100%; max-width: 1000px; height: 90vh;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: var(--shadow-hover);
+  }
+  .pdf-modal-header {
+    padding: 16px 24px; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface);
+  }
+  .pdf-modal-header h3 { font-size: 14px; color: var(--c-cyan); font-family: 'Press Start 2P', monospace; margin: 0;}
+  .pdf-close-btn {
+    background: var(--c-red); color: #fff; border: 0; border-radius: 8px;
+    padding: 10px 16px; font-weight: 800; font-family: 'Press Start 2P', monospace;
+    font-size: 10px; cursor: pointer; transition: transform .2s;
+  }
+  .pdf-close-btn:hover { transform: scale(1.05); }
+  .pdf-frame-container { flex: 1; width: 100%; background: #fff; }
 </style>
 </head>
 <body>
-
-  <!-- FONDO ANIMADO -->
-  <div class="bg-animado" aria-hidden="true">
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-  </div>
 
 <div class="notice">Prototipo académico · No es una plataforma oficial de la UNMSM · Los contenidos son de ejemplo</div>
 
@@ -691,9 +649,9 @@
     <nav class="tabs" aria-label="Secciones">
       <a href="#inicio">Inicio</a>
       <a href="#academico">Académico</a>
-      <a href="#tramites">Trámites y guías</a>
+      <a href="#tramites">Trámites</a>
       <a href="#campus">Campus</a>
-      <a href="#anuncios">Anuncios</a>
+      <a href="#comunidad">Comunidad</a>
       <a href="#mentores">Mentores</a>
     </nav>
   </div>
@@ -751,18 +709,18 @@
       </a>
       <a class="card axis acc-red" href="#tramites">
         <span class="emoji">📋</span>
-        <h3>Trámites y guías</h3>
-        <p>Guías paso a paso: primeros pasos, accesos base, MAT, SAN MARKET y más.</p>
+        <h3>Trámites</h3>
+        <p>Guías paso a paso para el SUM, la matrícula y otros procesos.</p>
       </a>
       <a class="card axis acc-yellow" href="#campus">
         <span class="emoji">🗺️</span>
         <h3>Campus y servicios</h3>
         <p>Mapa, transporte, comedor, bibliotecas y actividades deportivas.</p>
       </a>
-      <a class="card axis acc-green" href="#anuncios">
-        <span class="emoji">📢</span>
-        <h3>Anuncios y campañas</h3>
-        <p>Campañas de salud, torneos, ferias y avisos oficiales de la UNMSM.</p>
+      <a class="card axis acc-green" href="#comunidad">
+        <span class="emoji">🤝</span>
+        <h3>Apoyo y comunidad</h3>
+        <p>Clases de reforzamiento con reserva de cupo y actividades de integración.</p>
       </a>
       <a class="card axis acc-purple" href="#mentores">
         <span class="emoji">🌟</span>
@@ -788,21 +746,14 @@
     </div>
     <nav class="crumbs" id="crumbs" aria-label="Ruta de navegación"></nav>
     <div id="acad"></div>
-
-    <!-- Reforzamientos movidos a Académico -->
-    <div class="page-head" style="margin-top: 48px; border-top: 1px dashed var(--line); padding-top: 32px;">
-      <h3 style="color:var(--c-cyan); font-size: 14px; margin-bottom: 8px;">💪 Clases de reforzamiento</h3>
-      <p style="margin-bottom: 16px;">Organizadas por grupos de ayuda académica. Reserva tu cupo antes de prácticas y exámenes.</p>
-    </div>
-    <div class="sessions" id="sessions"></div>
   </section>
 
-  <!-- TRÁMITES Y GUÍAS -->
+  <!-- TRÁMITES -->
   <section class="view acc-red" id="view-tramites" aria-labelledby="t-tram">
     <div class="page-head">
       <span class="eyebrow" style="color:var(--c-red)">Eje 2 📋</span>
-      <h2 id="t-tram" style="color:var(--c-red)">Trámites y guías</h2>
-      <p>Paso a paso, en lenguaje simple. Empieza por los primeros pasos y accesos base; luego avanza a los trámites específicos. Tu avance se guarda en este navegador.</p>
+      <h2 id="t-tram" style="color:var(--c-red)">Guías de trámites</h2>
+      <p>Paso a paso, en lenguaje simple. Marca cada paso cuando lo completes; tu avance se guarda en este navegador.</p>
     </div>
     <div class="guides" id="guides"></div>
   </section>
@@ -812,86 +763,36 @@
     <div class="page-head">
       <span class="eyebrow" style="color:var(--c-yellow)">Eje 3 🗺️</span>
       <h2 id="t-camp" style="color:var(--c-yellow)">Campus y servicios</h2>
-      <p>Información práctica sobre los principales servicios de la Ciudad Universitaria. Selecciona un servicio de la lista para ver su información.</p>
+      <p>Información práctica sobre los principales servicios de la Ciudad Universitaria. Toca un punto del mapa para ver el servicio.</p>
     </div>
     <div class="campus">
       <div class="card map-panel" id="map-panel">
         <div id="panel-mapa">
           <img src="mapa-campus.png" alt="Mapa del campus UNMSM">
-          <p class="map-cap">Mapa ilustrado referencial de la Ciudad Universitaria</p>
+          <p class="map-cap">Mapa ilustrado referencial de la Ciudad Universitaria · No a escala</p>
         </div>
       </div>
       <div class="services" id="services"></div>
     </div>
   </section>
 
-  <!-- ANUNCIOS -->
-  <section class="view acc-green" id="view-anuncios" aria-labelledby="t-anuncios">
+  <!-- COMUNIDAD -->
+  <section class="view acc-green" id="view-comunidad" aria-labelledby="t-com">
     <div class="page-head">
-      <span class="eyebrow" style="color:var(--c-green)">Mural oficial 🗞️</span>
-      <h2 id="t-anuncios" style="color:var(--c-green)">Anuncios y campañas</h2>
-      <p>Entérate de las campañas de salud, ferias, torneos y actividades organizadas por la UNMSM y tus delegados.</p>
+      <span class="eyebrow" style="color:var(--c-green)">Eje 4 🤝</span>
+      <h2 id="t-com" style="color:var(--c-green)">Apoyo académico y comunidad</h2>
+      <p>Clases de reforzamiento organizadas por grupos de ayuda académica. Reserva tu cupo antes de prácticas y exámenes.</p>
     </div>
-
-    <div class="mentor-grid">
-      <!-- Tarjeta 1: Exámenes Médicos -->
-      <div class="card mentor-card anuncio-card" style="border-color: rgba(168,85,247,0.4);">
-        <div class="mentor-ico" style="background: linear-gradient(135deg, #a855f7, #c084fc);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s-6 8.5-6 13a6 6 0 1 0 12 0c0-4.5-6-13-6-13z"/></svg>
-        </div>
-        <h3 style="color:var(--c-purple)">🩺 Evaluaciones Médicas 2026</h3>
-        <!-- IMAGEN DE EXÁMENES MÉDICOS -->
-        <img src="examenes-medicos.png" alt="Evaluaciones Médicas 2026">
-        <p style="color:var(--ink-2);font-size:14.5px;margin:0;font-family:'Inter',sans-serif;">
-          Jornadas para <strong>rezagados de todas las facultades</strong>. Incluye triaje, laboratorio, psicología, odontología y rayos X.
-        </p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <span class="tag" style="background:rgba(168,85,247,0.15); color:var(--c-purple); border-color:rgba(168,85,247,0.3);">📅 Sábado 14 de nov</span>
-          <span class="tag" style="background:rgba(168,85,247,0.15); color:var(--c-purple); border-color:rgba(168,85,247,0.3);">⏰ 08:00 - 12:30 / 14:00 - 18:00</span>
-          <span class="tag" style="background:rgba(168,85,247,0.15); color:var(--c-purple); border-color:rgba(168,85,247,0.3);">📍 Clínica Universitaria</span>
-        </div>
-        <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 12px; margin-top:12px; border: 1px solid var(--line);">
-          <p style="font-size:12px; margin:0; color:var(--ink-2); font-family:'Inter',sans-serif;">
-            <b>⚠️ Ojo:</b> Hemograma no requiere ayuno. Rayos X con polo claro y sin objetos metálicos (damas: top deportivo).
-          </p>
-        </div>
-      </div>
-
-      <!-- Tarjeta 2: Donación de Sangre -->
-      <div class="card mentor-card anuncio-card" style="border-color: rgba(251,113,133,0.4);">
-        <div class="mentor-ico" style="background: linear-gradient(135deg, #fb7185, #f87171);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s-6 8.5-6 13a6 6 0 1 0 12 0c0-4.5-6-13-6-13z"/></svg>
-        </div>
-        <h3 style="color:var(--c-red)">🩸 Campaña de Donación de Sangre</h3>
-        <!-- IMAGEN DE DONACIÓN DE SANGRE -->
-        <img src="campana-sangre.png" alt="Campaña de Donación de Sangre">
-        <p style="color:var(--ink-2);font-size:14.5px;margin:0;font-family:'Inter',sans-serif;">
-          La Clínica Universitaria San Marcos te invita a sumarte. ¡Dona vida y ayuda a otros sanmarquinos!
-        </p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <span class="tag" style="background:rgba(251,113,133,0.15); color:var(--c-red); border-color:rgba(251,113,133,0.3);">📅 Hoy</span>
-          <span class="tag" style="background:rgba(251,113,133,0.15); color:var(--c-red); border-color:rgba(251,113,133,0.3);">⏰ 09:00 - 17:00</span>
-          <span class="tag" style="background:rgba(251,113,133,0.15); color:var(--c-red); border-color:rgba(251,113,133,0.3);">📍 Explanada del Comedor</span>
-        </div>
-      </div>
-
-      <!-- Tarjeta 3: Jornada para Rezagados Base 2026 -->
-      <div class="card mentor-card anuncio-card" style="border-color: rgba(250,204,21,0.4);">
-        <div class="mentor-ico accent">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        </div>
-        <h3 style="color:var(--c-yellow)">🏥 Rezagados Base 2026</h3>
-        <!-- IMAGEN DE REZAGADOS 2026 -->
-        <img src="rezagados-2026.png" alt="Jornada de Rezagados 2026">
-        <p style="color:var(--ink-2);font-size:14.5px;margin:0;font-family:'Inter',sans-serif;">
-          Últimas fechas para las facultades de Administración, Industrial, Educación, Matemáticas, Letras y Contables.
-        </p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <span class="tag" style="background:rgba(250,204,21,0.15); color:var(--c-yellow); border-color:rgba(250,204,21,0.3);">📅 25 y 26 de nov</span>
-          <span class="tag" style="background:rgba(250,204,21,0.15); color:var(--c-yellow); border-color:rgba(250,204,21,0.3);">⏰ 08:00 - 16:00</span>
-          <span class="tag" style="background:rgba(250,204,21,0.15); color:var(--c-yellow); border-color:rgba(250,204,21,0.3);">📍 Clínica Universitaria</span>
-        </div>
-      </div>
+    <div class="two">
+      <div class="sessions" id="sessions"></div>
+      <aside class="card news">
+        <h3>📢 Anuncios</h3>
+        <ul>
+          <li><b>Torneo de integración de cachimbos</b><span>Inscripciones por escuela. Más detalles con tus delegados.</span></li>
+          <li><b>Recorrido guiado por el campus</b><span>Para quienes no pudieron asistir en la inducción.</span></li>
+          <li><b>Convocatoria a equipos deportivos</b><span>Fútbol, vóley, básquet y más. Pregunta en la zona deportiva.</span></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
@@ -1005,11 +906,24 @@
   <a href="#academico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/></svg>Académico</a>
   <a href="#tramites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>Trámites</a>
   <a href="#campus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Campus</a>
-  <a href="#anuncios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8v18L3 13v-2z"/><path d="M11 13v4a2 2 0 0 0 2 2h1"/></svg>Anuncios</a>
+  <a href="#comunidad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/></svg>Comunidad</a>
   <a href="#mentores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-3-3.87"/><path d="M7 21v-2a4 4 0 0 1 3-3.87"/><circle cx="12" cy="7" r="4"/><path d="m15 11 2 2 4-4"/></svg>Mentores</a>
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
+
+<!-- Modal para visualizar PDFs -->
+<div id="pdf-modal">
+  <div class="pdf-modal-content">
+    <div class="pdf-modal-header">
+      <h3 id="pdf-title">Documento</h3>
+      <button class="pdf-close-btn" onclick="cerrarPDF()">Cerrar X</button>
+    </div>
+    <div class="pdf-frame-container">
+      <iframe id="pdf-frame" style="width:100%; height:100%; border:none;"></iframe>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ===== Datos ===== */
@@ -1074,55 +988,52 @@ document.getElementById("cod-input").addEventListener("keydown", function(e) { i
 
 const MATERIAL = {
   "Ingeniería de Sistemas": [
-    { curso: "Cálculo I", profesor: "Docente E", archivos: [["practicas","Prácticas calificadas",5],["semanal","Material de clase",12],["examenes","Parciales y finales anteriores",3]] },
-    { curso: "Álgebra y Geometría Analítica", profesor: "Docente B", archivos: [["practicas","Prácticas dirigidas",8],["examenes","Sustitutorios anteriores",2]] },
-    { curso: "Programación y Computación", profesor: "Docente C", archivos: [["semanal","Laboratorios semanales",12],["practicas","Ejercicios resueltos",18],["examenes","Exámenes anteriores",2]] },
-    { curso: "Redacción y Técnicas de Comunicación Efectiva I", profesor: "Docente D", archivos: [["semanal","Guías de redacción",9],["examenes","Evaluaciones anteriores",3]] },
-    { curso: "Desarrollo Personal y Liderazgo", profesor: "Docente A", archivos: [["semanal","Material de clase",8],["practicas","Talleres vivenciales",4]] },
-    { curso: "Métodos de Estudio Universitario", profesor: "Docente F", archivos: [["semanal","Guías de estudio",10],["practicas","Ejercicios de aplicación",5]] },
-    { curso: "Medio Ambiente y Desarrollo Sostenible", profesor: "Docente G", archivos: [["semanal","Material de clase",8],["practicas","Proyectos grupales",3]] },
-    { curso: "Biología para Ciencias e Ingeniería", profesor: "Docente H", archivos: [["semanal","Material de clase",10],["practicas","Prácticas de laboratorio",6],["examenes","Parciales anteriores",2]] }
+    { curso: "Cálculo I", profesor: "Docente E", archivos: [["practicas","Prácticas calificadas",5,"calculoi_practicas.pdf"],["semanal","Material de clase",12,"calculoi_semanal.pdf"],["examenes","Parciales y finales anteriores",3,"calculoi_examenes.pdf"]] },
+    { curso: "Álgebra y Geometría Analítica", profesor: "Docente B", archivos: [["practicas","Prácticas dirigidas",8,"algebra_practicas.pdf"],["examenes","Sustitutorios anteriores",2,"algebra_sustitutorios.pdf"]] },
+    { curso: "Programación y Computación", profesor: "Docente C", archivos: [["semanal","Laboratorios semanales",12,"programacion_labs.pdf"],["practicas","Ejercicios resueltos",18,"programacion_ejercicios.pdf"],["examenes","Exámenes anteriores",2,"programacion_examenes.pdf"]] },
+    { curso: "Redacción y Técnicas de Comunicación Efectiva I", profesor: "Docente D", archivos: [["semanal","Guías de redacción",9,"redaccion_guias.pdf"],["examenes","Evaluaciones anteriores",3,"redaccion_examenes.pdf"]] },
+    { curso: "Desarrollo Personal y Liderazgo", profesor: "Docente A", archivos: [["semanal","Material de clase",8,"liderazgo_clases.pdf"],["practicas","Talleres vivenciales",4,"liderazgo_talleres.pdf"]] },
+    { curso: "Métodos de Estudio Universitario", profesor: "Docente F", archivos: [["semanal","Guías de estudio",10,"metodos_guias.pdf"],["practicas","Ejercicios de aplicación",5,"metodos_ejercicios.pdf"]] },
+    { curso: "Medio Ambiente y Desarrollo Sostenible", profesor: "Docente G", archivos: [["semanal","Material de clase",8,"ambiente_clases.pdf"],["practicas","Proyectos grupales",3,"ambiente_proyectos.pdf"]] },
+    { curso: "Biología para Ciencias e Ingeniería", profesor: "Docente H", archivos: [["semanal","Material de clase",10,"biologia_clases.pdf"],["practicas","Prácticas de laboratorio",6,"biologia_labs.pdf"],["examenes","Parciales anteriores",2,"biologia_examenes.pdf"]] }
   ],
   "Ingeniería de Software": [
-    { curso: "Cálculo I", profesor: "Docente A", archivos: [["practicas","Prácticas calificadas",6],["semanal","Diapositivas por semana",14],["examenes","Parciales y finales anteriores",4]] },
-    { curso: "Álgebra y Geometría Analítica", profesor: "Docente B", archivos: [["practicas","Prácticas dirigidas",8],["examenes","Sustitutorios anteriores",2]] },
-    { curso: "Programación y Computación", profesor: "Docente C", archivos: [["semanal","Laboratorios semanales",12],["practicas","Ejercicios resueltos",20],["examenes","Exámenes de aplazados",2]] },
-    { curso: "Redacción y Técnicas de Comunicación Efectiva I", profesor: "Docente D", archivos: [["semanal","Guías de redacción",9],["examenes","Evaluaciones anteriores",3]] },
-    { curso: "Desarrollo Personal y Liderazgo", profesor: "Docente A", archivos: [["semanal","Material de clase",8],["practicas","Talleres vivenciales",4]] },
-    { curso: "Métodos de Estudio Universitario", profesor: "Docente F", archivos: [["semanal","Guías de estudio",10],["practicas","Ejercicios de aplicación",5]] },
-    { curso: "Medio Ambiente y Desarrollo Sostenible", profesor: "Docente G", archivos: [["semanal","Material de clase",8],["practicas","Proyectos grupales",3]] },
-    { curso: "Biología para Ciencias e Ingeniería", profesor: "Docente H", archivos: [["semanal","Material de clase",10],["practicas","Prácticas de laboratorio",6],["examenes","Parciales anteriores",2]] }
+    { curso: "Cálculo I", profesor: "Docente A", archivos: [["practicas","Prácticas calificadas",6,"calculoi_practicas.pdf"],["semanal","Diapositivas por semana",14,"calculoi_semanal.pdf"],["examenes","Parciales y finales anteriores",4,"calculoi_examenes.pdf"]] },
+    { curso: "Álgebra y Geometría Analítica", profesor: "Docente B", archivos: [["practicas","Prácticas dirigidas",8,"algebra_practicas.pdf"],["examenes","Sustitutorios anteriores",2,"algebra_sustitutorios.pdf"]] },
+    { curso: "Programación y Computación", profesor: "Docente C", archivos: [["semanal","Laboratorios semanales",12,"programacion_labs.pdf"],["practicas","Ejercicios resueltos",20,"programacion_ejercicios.pdf"],["examenes","Exámenes de aplazados",2,"programacion_examenes.pdf"]] },
+    { curso: "Redacción y Técnicas de Comunicación Efectiva I", profesor: "Docente D", archivos: [["semanal","Guías de redacción",9,"redaccion_guias.pdf"],["examenes","Evaluaciones anteriores",3,"redaccion_examenes.pdf"]] },
+    { curso: "Desarrollo Personal y Liderazgo", profesor: "Docente A", archivos: [["semanal","Material de clase",8,"liderazgo_clases.pdf"],["practicas","Talleres vivenciales",4,"liderazgo_talleres.pdf"]] },
+    { curso: "Métodos de Estudio Universitario", profesor: "Docente F", archivos: [["semanal","Guías de estudio",10,"metodos_guias.pdf"],["practicas","Ejercicios de aplicación",5,"metodos_ejercicios.pdf"]] },
+    { curso: "Medio Ambiente y Desarrollo Sostenible", profesor: "Docente G", archivos: [["semanal","Material de clase",8,"ambiente_clases.pdf"],["practicas","Proyectos grupales",3,"ambiente_proyectos.pdf"]] },
+    { curso: "Biología para Ciencias e Ingeniería", profesor: "Docente H", archivos: [["semanal","Material de clase",10,"biologia_clases.pdf"],["practicas","Prácticas de laboratorio",6,"biologia_labs.pdf"],["examenes","Parciales anteriores",2,"biologia_examenes.pdf"]] }
   ],
   "Ciencia de la Computación": [
-    { curso: "Cálculo I", profesor: "Docente A", archivos: [["practicas","Prácticas calificadas",6],["examenes","Parciales anteriores",3]] },
-    { curso: "Álgebra y Geometría Analítica", profesor: "Docente B", archivos: [["practicas","Prácticas dirigidas",8],["examenes","Sustitutorios anteriores",2]] },
-    { curso: "Programación y Computación", profesor: "Docente C", archivos: [["semanal","Laboratorios semanales",12],["examenes","Exámenes anteriores",2]] },
-    { curso: "Redacción y Técnicas de Comunicación Efectiva I", profesor: "Docente D", archivos: [["semanal","Guías de redacción",9],["examenes","Evaluaciones anteriores",3]] },
-    { curso: "Desarrollo Personal y Liderazgo", profesor: "Docente A", archivos: [["semanal","Material de clase",8],["practicas","Talleres vivenciales",4]] },
-    { curso: "Métodos de Estudio Universitario", profesor: "Docente F", archivos: [["semanal","Guías de estudio",10],["practicas","Ejercicios de aplicación",5]] },
-    { curso: "Medio Ambiente y Desarrollo Sostenible", profesor: "Docente G", archivos: [["semanal","Material de clase",8],["practicas","Proyectos grupales",3]] },
-    { curso: "Biología para Ciencias e Ingeniería", profesor: "Docente H", archivos: [["semanal","Material de clase",10],["practicas","Prácticas de laboratorio",6],["examenes","Parciales anteriores",2]] }
+    { curso: "Cálculo I", profesor: "Docente A", archivos: [["practicas","Prácticas calificadas",6,"calculoi_practicas.pdf"],["examenes","Parciales anteriores",3,"calculoi_examenes.pdf"]] },
+    { curso: "Álgebra y Geometría Analítica", profesor: "Docente B", archivos: [["practicas","Prácticas dirigidas",8,"algebra_practicas.pdf"],["examenes","Sustitutorios anteriores",2,"algebra_sustitutorios.pdf"]] },
+    { curso: "Programación y Computación", profesor: "Docente C", archivos: [["semanal","Laboratorios semanales",12,"programacion_labs.pdf"],["examenes","Exámenes anteriores",2,"programacion_examenes.pdf"]] },
+    { curso: "Redacción y Técnicas de Comunicación Efectiva I", profesor: "Docente D", archivos: [["semanal","Guías de redacción",9,"redaccion_guias.pdf"],["examenes","Evaluaciones anteriores",3,"redaccion_examenes.pdf"]] },
+    { curso: "Desarrollo Personal y Liderazgo", profesor: "Docente A", archivos: [["semanal","Material de clase",8,"liderazgo_clases.pdf"],["practicas","Talleres vivenciales",4,"liderazgo_talleres.pdf"]] },
+    { curso: "Métodos de Estudio Universitario", profesor: "Docente F", archivos: [["semanal","Guías de estudio",10,"metodos_guias.pdf"],["practicas","Ejercicios de aplicación",5,"metodos_ejercicios.pdf"]] },
+    { curso: "Medio Ambiente y Desarrollo Sostenible", profesor: "Docente G", archivos: [["semanal","Material de clase",8,"ambiente_clases.pdf"],["practicas","Proyectos grupales",3,"ambiente_proyectos.pdf"]] },
+    { curso: "Biología para Ciencias e Ingeniería", profesor: "Docente H", archivos: [["semanal","Material de clase",10,"biologia_clases.pdf"],["practicas","Prácticas de laboratorio",6,"biologia_labs.pdf"],["examenes","Parciales anteriores",2,"biologia_examenes.pdf"]] }
   ],
   "Ingeniería de Inteligencia Artificial": [
-    { curso: "Cálculo I", profesor: "Docente A", archivos: [["practicas","Prácticas calificadas",6],["semanal","Material de clase",10],["examenes","Parciales anteriores",3]] },
-    { curso: "Álgebra y Geometría Analítica", profesor: "Docente B", archivos: [["practicas","Prácticas dirigidas",8],["examenes","Sustitutorios anteriores",2]] },
-    { curso: "Introducción a la Computación", profesor: "Docente C", archivos: [["semanal","Laboratorios semanales",12],["practicas","Ejercicios resueltos",15],["examenes","Exámenes anteriores",2]] },
-    { curso: "Redacción y Técnicas de Comunicación Efectiva", profesor: "Docente D", archivos: [["semanal","Guías de redacción",9],["examenes","Evaluaciones anteriores",3]] },
-    { curso: "Desarrollo Personal y Liderazgo", profesor: "Docente A", archivos: [["semanal","Material de clase",8],["practicas","Talleres vivenciales",4]] },
-    { curso: "Métodos de Estudio Universitario", profesor: "Docente F", archivos: [["semanal","Guías de estudio",10],["practicas","Ejercicios de aplicación",5]] }
+    { curso: "Cálculo I", profesor: "Docente A", archivos: [["practicas","Prácticas calificadas",6,"ia_calculoi_practicas.pdf"],["semanal","Material de clase",10,"ia_calculoi_semanal.pdf"],["examenes","Parciales anteriores",3,"ia_calculoi_examenes.pdf"]] },
+    { curso: "Álgebra y Geometría Analítica", profesor: "Docente B", archivos: [["practicas","Prácticas dirigidas",8,"ia_algebra_practicas.pdf"],["examenes","Sustitutorios anteriores",2,"ia_algebra_sustitutorios.pdf"]] },
+    { curso: "Introducción a la Computación", profesor: "Docente C", archivos: [["semanal","Laboratorios semanales",12,"ia_computacion_labs.pdf"],["practicas","Ejercicios resueltos",15,"ia_computacion_ejercicios.pdf"],["examenes","Exámenes anteriores",2,"ia_computacion_examenes.pdf"]] },
+    { curso: "Redacción y Técnicas de Comunicación Efectiva", profesor: "Docente D", archivos: [["semanal","Guías de redacción",9,"ia_redaccion_guias.pdf"],["examenes","Evaluaciones anteriores",3,"ia_redaccion_examenes.pdf"]] },
+    { curso: "Desarrollo Personal y Liderazgo", profesor: "Docente A", archivos: [["semanal","Material de clase",8,"ia_liderazgo_clases.pdf"],["practicas","Talleres vivenciales",4,"ia_liderazgo_talleres.pdf"]] },
+    { curso: "Métodos de Estudio Universitario", profesor: "Docente F", archivos: [["semanal","Guías de estudio",10,"ia_metodos_guias.pdf"],["practicas","Ejercicios de aplicación",5,"ia_metodos_ejercicios.pdf"]] }
   ]
 };
 
 const GUIAS = [
-  { id: "recojo-constancia", categoria: "primeros-pasos", titulo: "Recojo de constancia de ingreso", desc: "Lo primero que debes hacer al saber que ingresaste.", pasos: [["Revisa tu resultado oficial", "Consulta la lista de ingresantes en el portal de la UNMSM o en el comunicado de tu facultad."], ["Verifica tu área (A, B, C, D o E)", "La constancia se entrega por áreas y en horarios específicos. Ubica la tuya en el cronograma oficial."], ["Reúne los documentos requeridos", "DNI, voucher de pago o comprobante de ingreso, y lo que indique la convocatoria."], ["Acude en el horario y lugar indicado", "Respeta el día y la hora asignados a tu área para evitar aglomeraciones."], ["Guarda tu constancia en un lugar seguro", "La necesitarás para matrícula, carné y otros trámites posteriores."]] },
-  { id: "horarios-areas", categoria: "primeros-pasos", titulo: "Horarios por área (A, B, C, D, E)", desc: "Cronograma de atención según tu área de ingreso.", pasos: [["Identifica tu área de ingreso", "Aparece en tu resultado o en la constancia. Ej.: Área A (Ingenierías), B (Ciencias de la Salud), C (Ciencias Sociales), D (Humanidades), E (Económicas)."], ["Consulta el cronograma oficial", "La UNMSM publica fechas y horarios por área para el recojo de constancias y otros procesos."], ["Anota tu día y horario", "Cada área tiene días específicos. Si no puedes asistir, consulta cómo reprogramar."], ["Llega con anticipación", "Se recomienda llegar 15–20 minutos antes para ubicar el módulo correcto."], ["Confirma cambios de último minuto", "Revisa las redes oficiales de tu facultad por si hay modificaciones de horario."]] },
-  { id: "sum", categoria: "accesos", titulo: "Acceso al SUM (primera vez)", desc: "Activa tu cuenta y revisa tus datos.", pasos: [["Ten a la mano tu código de estudiante", "Lo recibes al completar tu proceso de ingreso."], ["Ingresa al portal del SUM", "Usa el enlace oficial que comparte tu facultad."], ["Cambia tu contraseña inicial", "Guárdala en un lugar seguro."], ["Revisa tus cursos y horario", "Verifica que coincidan con lo que te indicó tu escuela."]] },
-  { id: "cambio-password", categoria: "accesos", titulo: "Cambio de contraseña y seguridad", desc: "Protege tu cuenta desde el primer día.", pasos: [["Ingresa al portal de tu cuenta", "Puede ser SUM, MAT o el portal general de la UNMSM."], ["Ubica la opción 'Cambiar contraseña'", "Suele estar en el perfil o configuración de seguridad."], ["Usa una contraseña distinta a la inicial", "Combina mayúsculas, números y símbolos."], ["No la compartas con nadie", "Ni con compañeros ni con terceros."], ["Activa la verificación en dos pasos si está disponible", "Añade una capa extra de seguridad."]] },
-  { id: "mat", categoria: "accesos", titulo: "Acceso al MAT", desc: "Módulo de Atención de Trámites: mesa de partes en línea.", pasos: [["¿Qué es el MAT?", "Es la plataforma virtual de la UNMSM para presentar, actualizar, anular y hacer seguimiento de trámites administrativos y académicos sin ir presencialmente."], ["Ingresa con tu código y contraseña", "Usa las credenciales de tu cuenta universitaria."], ["Explora el menú de trámites disponibles", "Verás opciones como constancias, matrícula, récords, etc."], ["Presenta tu solicitud", "Adjunta los documentos que pida cada trámite."], ["Haz seguimiento en línea", "Puedes ver el estado: pendiente, en revisión, observado o aprobado."]] },
-  { id: "san-market", categoria: "accesos", titulo: "Acceso a SAN MARKET", desc: "Plataforma de servicios y pagos universitarios.", pasos: [["¿Qué es SAN MARKET?", "Es el portal donde realizas pagos y consultas de servicios de la UNMSM (carné, constancias, derechos, etc.)."], ["Ingresa con tu código de estudiante", "Usa las mismas credenciales de tu cuenta universitaria."], ["Selecciona el servicio o pago", "Cada trámite tiene un código y monto asociado."], ["Realiza el pago en línea o imprime el voucher", "Según el medio habilitado (banco, agente, etc.)."], ["Guarda tu comprobante", "Lo necesitarás como constancia para el trámite correspondiente."]] },
-  { id: "carne", categoria: "tramites", titulo: "Cómo obtener tu carné universitario", desc: "Requisitos, pago y recojo del carné.", pasos: [["Verifica que ya tengas tu código y constancia de ingreso", "Son requisitos previos para el carné."], ["Realiza el pago correspondiente", "Se hace a través de SAN MARKET o en el banco indicado."], ["Registra tu solicitud en el MAT", "Adjunta tu foto, DNI y comprobante de pago."], ["Espera la aprobación y el aviso de recojo", "Revisa el estado en el MAT."], ["Recoge tu carné en la oficina indicada", "Lleva tu DNI y tu constancia de pago."]] },
-  { id: "matricula", categoria: "tramites", titulo: "Matrícula del siguiente ciclo", desc: "Lo que debes revisar antes y durante la matrícula.", pasos: [["Revisa el calendario académico", "Anota las fechas de matrícula de tu escuela."], ["Consulta tus notas finales", "Confirma qué cursos aprobaste."], ["Arma tu horario tentativo", "Revisa los cursos que te tocan según tu plan de estudios."], ["Matricúlate en las fechas indicadas", "Si tienes problemas, acude a la oficina de tu escuela."]] },
-  { id: "sustitutorio", categoria: "tramites", titulo: "Exámenes sustitutorios y de aplazados", desc: "Qué son y cómo se solicitan.", pasos: [["Infórmate de las reglas de tu curso", "Cada curso indica en el sílabo si hay sustitutorio."], ["Revisa las fechas publicadas", "Suelen anunciarse al final del ciclo."], ["Realiza la solicitud o el pago, si corresponde", "Pregunta en tu escuela por el procedimiento vigente."]] }
+  { id: "sum", titulo: "Ingresar al SUM por primera vez", desc: "Activa tu cuenta y revisa tus datos.",
+    pasos: [["Ten a la mano tu código de estudiante","Lo recibes al completar tu proceso de ingreso."],["Ingresa al portal del SUM","Usa el enlace oficial que comparte tu facultad."],["Cambia tu contraseña inicial","Guárdala en un lugar seguro."],["Revisa tus cursos y horario","Verifica que coincidan con lo que te indicó tu escuela."]] },
+  { id: "matricula", titulo: "Matrícula del siguiente ciclo", desc: "Lo que debes revisar antes y durante la matrícula.",
+    pasos: [["Revisa el calendario académico","Anota las fechas de matrícula de tu escuela."],["Consulta tus notas finales","Confirma qué cursos aprobaste."],["Arma tu horario tentativo","Revisa los cursos que te tocan según tu plan de estudios."],["Matricúlate en las fechas indicadas","Si tienes problemas, acude a la oficina de tu escuela."]] },
+  { id: "sustitutorio", titulo: "Exámenes sustitutorios y de aplazados", desc: "Qué son y cómo se solicitan.",
+    pasos: [["Infórmate de las reglas de tu curso","Cada curso indica en el sílabo si hay sustitutorio."],["Revisa las fechas publicadas","Suelen anunciarse al final del ciclo."],["Realiza la solicitud o el pago, si corresponde","Pregunta en tu escuela por el procedimiento vigente."]] }
 ];
 
 const SERVICIOS = [
@@ -1172,8 +1083,32 @@ const ICONS = {
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>'
 };
 
+/* ===== Visor de PDFs ===== */
+function abrirPDF(url, titulo) {
+  const modal = document.getElementById('pdf-modal');
+  const frame = document.getElementById('pdf-frame');
+  const title = document.getElementById('pdf-title');
+  
+  title.textContent = titulo;
+  // Si el archivo es un PDF, lo abrimos directo. 
+  // Para evitar problemas de seguridad en algunos navegadores, usamos la ruta relativa directa.
+  frame.src = url; 
+  
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function cerrarPDF() {
+  const modal = document.getElementById('pdf-modal');
+  const frame = document.getElementById('pdf-frame');
+  
+  modal.style.display = 'none';
+  frame.src = '';
+  document.body.style.overflow = '';
+}
+
 /* ===== Navegación ===== */
-const VIEWS = ["inicio", "academico", "tramites", "campus", "anuncios", "mentores"];
+const VIEWS = ["inicio", "academico", "tramites", "campus", "comunidad", "mentores"];
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
   $$("section.view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
@@ -1240,213 +1175,33 @@ function pickBtn(ab, title, sub, attrs) { return `<button class="pick" ${attrs}>
 
 function renderCursos(cursos) {
   if (!cursos.length) { $("#courses").innerHTML = `<div class="card empty" style="grid-column:1/-1"><b>Esta escuela aún no tiene material.</b><br>Los delegados de la base anterior lo subirán antes de retirarse.</div>`; return; }
-  const lista = cursos.map(c => ({ ...c, archivos: c.archivos.filter(a => acad.tipo === "todos" || a[0] === acad.tipo) })).filter(c => c.archivos.length);
-  $("#courses").innerHTML = lista.length ? lista.map(c => `<article class="card course"><header><div><h3>${c.curso}</h3><div class="prof">${c.profesor}</div></div><span class="tag brand">${c.archivos.reduce((n, a) => n + a[2], 0)} archivos</span></header><ul class="files">${c.archivos.map(a => `<li>${ICONS.file}<span>${a[1]}</span><span class="n">${a[2]}</span></li>`).join("")}</ul><footer>Aportado por la base anterior · Actualizado este ciclo</footer></article>`).join("") : `<div class="card empty" style="grid-column:1/-1">No hay material de ese tipo.</div>`;
-}
-
-/* ===== Trámites y guías ===== */
-function renderGuias() {
-  const hecho = store.get("pasos", {});
-  const bloques = [
-    { id: "primeros-pasos", titulo: "🚀 Primeros pasos (antes de los trámites)", desc: "Lo que debes hacer apenas sabes que ingresaste." },
-    { id: "accesos", titulo: "🔑 Accesos base", desc: "SUM, contraseña, MAT y SAN MARKET: tus herramientas antes de cualquier trámite." },
-    { id: "tramites", titulo: "📋 Trámites específicos", desc: "Carné, matrícula, sustitutorios y más." }
-  ];
-
-  $("#guides").innerHTML = bloques.map(b => {
-    const guiasBloque = GUIAS.filter(g => g.categoria === b.id);
-    if (!guiasBloque.length) return "";
-    return `
-      <div class="guide-block">
-        <h3 class="guide-block-title">${b.titulo}</h3>
-        <p class="guide-block-desc">${b.desc}</p>
-        ${guiasBloque.map(g => `
-          <details class="card guide" id="g-${g.id}">
-            <summary>
-              <span class="ico">${ICONS.check}</span>
-              <div><h3>${g.titulo}</h3><p>${g.desc}</p></div>
-              <div class="prog"><span class="tag" data-count="${g.id}"></span><div class="meter"><i data-bar="${g.id}"></i></div></div>
-            </summary>
-            <ol class="steps">
-              ${g.pasos.map((p, i) => {
-                const k = g.id + "-" + i;
-                return `<li><input type="checkbox" id="${k}" data-k="${k}" data-g="${g.id}" ${hecho[k] ? "checked" : ""}><label for="${k}"><b>${p[0]}</b><span>${p[1]}</span></label></li>`;
-              }).join("")}
-            </ol>
-          </details>
-        `).join("")}
-      </div>
-    `;
-  }).join("");
-
-  GUIAS.forEach(g => updateProg(g.id));
-  $$("#guides input").forEach(cb => cb.addEventListener("change", () => {
-    const h = store.get("pasos", {});
-    h[cb.dataset.k] = cb.checked;
-    store.set("pasos", h);
-    updateProg(cb.dataset.g);
-  }));
-}
-function updateProg(id) {
-  const cbs = $$(`#g-${id} input`), n = cbs.filter(c => c.checked).length;
-  const el = $(`[data-count="${id}"]`);
-  if (!el) return;
-  el.textContent = `${n}/${cbs.length}`;
-  el.className = "tag" + (n === cbs.length ? " ok" : "");
-  const bar = $(`[data-bar="${id}"]`);
-  if (bar) bar.style.width = (n / cbs.length * 100) + "%";
-}
-
-/* ===== Campus Dinámico ===== */
-const mapPanelContainer = document.getElementById('map-panel');
-
-function resetPanelMap() {
-  mapPanelContainer.innerHTML = `
-    <div id="panel-mapa">
-      <img src="mapa-campus.png" alt="Mapa del campus UNMSM">
-      <p class="map-cap">Mapa ilustrado referencial de la Ciudad Universitaria</p>
-    </div>`;
-}
-
-function renderServicios() {
-  $("#services").innerHTML = SERVICIOS.map(s => `<article class="card service" id="s-${s.id}" onclick="handleServiceClick('${s.id}')"><h3>${ICONS[s.ico]}${s.titulo}</h3><p>${s.texto}</p></article>`).join("");
-}
-
-function handleServiceClick(id) {
-  $$(".service").forEach(s => s.classList.toggle("on", s.id === "s-" + id));
   
-  if (id === 'transporte') {
-    showTransportMenu();
-  } else if (id === 'comedor' || id === 'biblioteca' || id === 'deporte' || id === 'tramites') {
-    mapPanelContainer.innerHTML = `
-      <div class="coming-soon">
-        <h4>Próximamente</h4>
-        <p>Estamos trabajando para traerte más detalles sobre este servicio.</p>
-        <button class="back-btn" onclick="resetPanelMap()">Volver al mapa</button>
-      </div>`;
-  }
+  const lista = cursos.map(c => ({ ...c, archivos: c.archivos.filter(a => acad.tipo === "todos" || a[0] === acad.tipo) })).filter(c => c.archivos.length);
+  
+  $("#courses").innerHTML = lista.length ? lista.map(c => {
+    // Aquí iteramos los archivos y les pasamos la ruta del PDF (a[3]) al modal
+    const fileItems = c.archivos.map(a => `
+      <li onclick="abrirPDF('${a[3]}', '${a[1]}')">
+        ${ICONS.file}
+        <span>${a[1]}</span>
+        <span class="n">${a[2]}</span>
+      </li>
+    `).join('');
+
+    return `
+      <article class="card course">
+        <header>
+          <div>
+            <h3>${c.curso}</h3>
+            <div class="prof">${c.profesor}</div>
+          </div>
+          <span class="tag brand">${c.archivos.reduce((n, a) => n + a[2], 0)} archivos</span>
+        </header>
+        <ul class="files">
+          ${fileItems}
+        </ul>
+        <footer>Aportado por la base anterior · Actualizado este ciclo</footer>
+      </article>
+    `;
+  }).join("") : `<div class="card empty" style="grid-column:1/-1">No hay material de ese tipo.</div>`;
 }
-
-function showTransportMenu() {
-  mapPanelContainer.innerHTML = `
-    <h3 class="panel-title">🚌 Transporte gratuito</h3>
-    <p style="color:var(--ink-2);font-size:14px;margin-bottom:16px;font-family:'Inter',sans-serif;">Elige el tipo de burro para ver su información.</p>
-    
-    <div class="routes-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:16px;">
-      <button class="route-btn" onclick="showBurroExternoMenu()" style="border-color: var(--c-yellow);">
-        <b>Burro Externo</b>
-        <span>Rutas Este, Sur, Centro y Norte</span>
-      </button>
-      <button class="route-btn" onclick="showBurroInterno()" style="border-color: var(--c-cyan);">
-        <b>Burro Interno</b>
-        <span>Recorrido por el campus</span>
-      </button>
-    </div>
-    <button class="back-btn" onclick="resetPanelMap()">Volver al mapa</button>
-  `;
-}
-
-function showBurroExternoMenu() {
-  mapPanelContainer.innerHTML = `
-    <button class="back-btn" onclick="showTransportMenu()" style="margin-bottom:16px;">← Volver</button>
-    <h3 class="panel-title">🚌 Burro Externo</h3>
-    <p style="color:var(--ink-2);font-size:14px;margin-bottom:16px;font-family:'Inter',sans-serif;">Selecciona tu ruta para ver los paraderos y horarios.</p>
-    <div class="routes-grid">
-      ${Object.keys(RUTAS_EXTERNO).map(key => `
-        <button class="route-btn" onclick="showRouteDetail('${key}')">
-          <b>${RUTAS_EXTERNO[key].nombre}</b>
-          <span>Ver paraderos y turnos</span>
-        </button>
-      `).join('')}
-    </div>
-  `;
-}
-
-function showRouteDetail(rutaKey) {
-  const ruta = RUTAS_EXTERNO[rutaKey];
-  mapPanelContainer.innerHTML = `
-    <button class="back-btn" onclick="showBurroExternoMenu()" style="margin-bottom:16px;">← Volver a rutas</button>
-    <h3 class="panel-title" style="margin-bottom:4px;">${ruta.nombre}</h3>
-    <p style="color:var(--ink-2);font-size:13px;margin-bottom:16px;font-family:'Inter',sans-serif;">Paradero principal (imagen referencial)</p>
-    
-    <img src="${ruta.img}" alt="Paradero ${ruta.nombre}" style="width:100%;border-radius:16px;margin-bottom:16px;border:1px solid var(--line);">
-    
-    <h4 style="color:var(--ink);font-size:12px;margin-bottom:12px;font-family:'Press Start 2P',monospace;">Horarios de salida</h4>
-    <div class="shift-container">
-      ${ruta.turnos.map(t => `
-        <div class="shift-card">
-          <b>${t.nombre}</b>
-          <span>${t.horario}</span>
-        </div>
-      `).join('')}
-    </div>
-  `;
-}
-
-function showBurroInterno() {
-  mapPanelContainer.innerHTML = `
-    <button class="back-btn" onclick="showTransportMenu()" style="margin-bottom:16px;">← Volver</button>
-    <h3 class="panel-title" style="color:var(--c-cyan);">🚐 Burro Interno</h3>
-    <p style="color:var(--ink-2);font-size:13px;margin-bottom:16px;font-family:'Inter',sans-serif;">Recorrido por el perímetro del campus.</p>
-    
-    <img src="${BURRO_INTERNO.img}" alt="Recorrido del Burro Interno" style="width:100%;border-radius:16px;margin-bottom:16px;border:1px solid var(--line);">
-    
-    <h4 style="color:var(--ink);font-size:12px;margin-bottom:12px;font-family:'Press Start 2P',monospace;">📍 Paraderos</h4>
-    <ol style="list-style:none;margin:0;padding:0;display:grid;gap:8px;">
-      ${BURRO_INTERNO.paraderos.map((p, i) => `
-        <li style="display:flex;gap:12px;align-items:center;background:rgba(255,255,255,0.04);border:1px solid var(--line);border-radius:12px;padding:10px 14px;">
-          <span style="display:grid;place-items:center;width:28px;height:28px;border-radius:999px;background:linear-gradient(135deg,var(--c-cyan),var(--c-cyan-2));color:#0a0a10;font-weight:900;font-size:13px;flex:none;font-family:'Press Start 2P',monospace;">${i + 1}</span>
-          <span style="font-size:14px;color:var(--ink);font-weight:500;font-family:'Inter',sans-serif;">${p}</span>
-        </li>
-      `).join("")}
-    </ol>
-  `;
-}
-
-/* ===== Comunidad (Sesiones de reforzamiento) ===== */
-function renderSesiones() {
-  const res = store.get("reservas", {});
-  $("#sessions").innerHTML = SESIONES.map(s => {
-    const ok = !!res[s.id], libres = s.cupos - (ok ? 1 : 0);
-    return `<article class="card session"><div class="date"><b>${s.dia}</b><small>${s.mes}</small></div><div><h3>${s.curso}</h3><p>${s.tema} · ${s.grupo}</p><p><span class="tag">${libres} cupos libres</span></p></div><button class="btn ${ok ? "done" : ""}" data-r="${s.id}">${ok ? "Reservado" : "Reservar"}</button></article>`;
-  }).join("");
-  $$("[data-r]").forEach(b => b.addEventListener("click", () => { const r = store.get("reservas", {}); r[b.dataset.r] = !r[b.dataset.r]; store.set("reservas", r); toast(r[b.dataset.r] ? "Cupo reservado (demo)" : "Reserva cancelada"); renderSesiones(); }));
-}
-
-/* ===== Mentores ===== */
-function initMentores() {
-  const escuelas = FACULTADES.flatMap(f => f.escuelas).sort();
-  ["ment-escuela", "post-escuela"].forEach(id => { const sel = $("#" + id); escuelas.forEach(e => { const o = document.createElement("option"); o.value = e; o.textContent = e; sel.appendChild(o); }); });
-  $("#btn-solicitar").addEventListener("click", () => { const esc = $("#ment-escuela").value; if (!esc) { toast("Elige tu escuela primero"); return; } const sol = store.get("mentor-sol", []); sol.push({ escuela: esc, area: $("#ment-area").value, msg: $("#ment-msg").value, fecha: new Date().toISOString() }); store.set("mentor-sol", sol); toast("¡Solicitud enviada!"); $("#form-solicitar").reset(); });
-  $("#btn-postular").addEventListener("click", () => { const esc = $("#post-escuela").value, ciclo = $("#post-ciclo").value; if (!esc || !ciclo) { toast("Completa escuela y ciclo"); return; } const posts = store.get("mentor-post", []); posts.push({ escuela: esc, ciclo, motivo: $("#post-motivo").value, fecha: new Date().toISOString() }); store.set("mentor-post", posts); toast("¡Postulación enviada!"); $("#form-postular").reset(); });
-  function animStat(id, target, suffix = "") { const el = $("#" + id); let cur = 0; const step = Math.max(1, Math.floor(target / 30)); const iv = setInterval(() => { cur = Math.min(cur + step, target); el.textContent = cur + suffix; if (cur >= target) clearTimeout(iv); }, 35); }
-  const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { animStat("stat-mentores", 0); animStat("stat-mentees", 0); animStat("stat-escuelas", 0); animStat("stat-satis", 0, "/5"); obs.disconnect(); } }); }, { threshold: 0.3 });
-  obs.observe($("#view-mentores .mentor-stats"));
-}
-
-/* ===== Buscador ===== */
-const INDICE = [
-  ...FACULTADES.flatMap(f => f.escuelas.map(e => ({ t: e, s: "Facultad de " + f.nombre, tag: "Académico", href: "#academico", fac: f.id, esc: e }))),
-  ...GUIAS.map(g => ({ t: g.titulo, s: g.desc, tag: "Trámites y guías", href: "#tramites", open: "g-" + g.id })),
-  ...SERVICIOS.map(s => ({ t: s.titulo, s: s.texto.slice(0, 60) + "…", tag: "Campus", href: "#campus", sel: s.id })),
-  ...SESIONES.map(s => ({ t: "Reforzamiento: " + s.curso, s: s.tema, tag: "Comunidad", href: "#academico" })),
-  { t: "Solicitar un mentor", s: "Pide acompañamiento de un estudiante de ciclos superiores", tag: "Mentores", href: "#mentores" },
-  { t: "Postular como mentor", s: "Ayuda a los cachimbos y obtén constancia y horas de labor social", tag: "Mentores", href: "#mentores" },
-  { t: "Beneficios del programa de mentores", s: "Constancias, insignias, horas de voluntariado", tag: "Mentores", href: "#mentores" }
-];
-const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-$("#q").addEventListener("input", e => {
-  const q = norm(e.target.value.trim());
-  const box = $("#results");
-  if (q.length < 2) { box.innerHTML = ""; return; }
-  const hits = INDICE.filter(i => norm(i.t + " " + i.s).includes(q)).slice(0, 5);
-  box.innerHTML = hits.length ? hits.map((h, i) => `<button class="result" data-i="${INDICE.indexOf(h)}"><span><b style="font-family:'Inter',sans-serif">${h.t}</b><small>${h.s}</small></span><span class="tag brand">${h.tag}</span></button>`).join("") : `<div class="result"><span style="font-family:'Inter',sans-serif">Sin resultados. Prueba con otra palabra.</span></div>`;
-  $$(".result[data-i]").forEach(b => b.addEventListener("click", () => { const h = INDICE[b.dataset.i]; location.hash = h.href; setTimeout(() => { if (h.open) { const d = $("#" + h.open); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" }); } if (h.sel) { handleServiceClick(h.sel); } }, 60); }));
-});
-
-/* ===== Init ===== */
-{ const a = store.get("acad", {}); acad.fac = a.fac || null; acad.esc = a.esc || null; }
-renderAcad(); renderGuias(); renderServicios(); renderSesiones(); initMentores(); route();
-</script>
-</body>
-</html>
