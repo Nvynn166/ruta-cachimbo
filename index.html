@@ -1094,7 +1094,13 @@ const ICONS = {
 /* ===== Visor de PDFs ===== */
 function abrirPDF(url, titulo) {
   if (url.includes('/folders/')) {
-    window.open(url, '_blank');
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
     return;
   }
   const modal = document.getElementById('pdf-modal');
