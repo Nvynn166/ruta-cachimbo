@@ -1202,16 +1202,25 @@ const ICONS = {
 /* ===== Navegación ===== */
 const VIEWS = ["inicio", "academico", "tramites", "campus", "anuncios", "mentores"];
 function route() {
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
+  const hash = location.hash.slice(1);
+  const v = VIEWS.includes(hash) ? hash : "inicio";
+  
+  // Muestra la sección correcta
   $$("section.view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
+  
+  // Resalta el botón del menú
   $$("nav a").forEach(a => {
     if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  window.scrollTo(0, 0);
+
+  // Forzamos a que suba al inicio SIEMPRE, pero esperamos un poquito
+  // para que el navegador no nos gane de mano con el scroll.
+  setTimeout(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, 10);
 }
 window.addEventListener("hashchange", route);
-
 /* ===== Académico ===== */
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
 const SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
