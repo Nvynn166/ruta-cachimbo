@@ -1171,8 +1171,7 @@ const SERVICIOS = [
   { id: "transporte", titulo: "Transporte gratuito", ico: "bus", texto: "El Burro externo conecta el campus con distintas zonas de Lima, y el Burro interno recorre el perímetro interno con paraderos enumerados." },
   { id: "comedor", titulo: "Comedor universitario", ico: "food", texto: "Es gratuito.<br><br><b>🍳 Desayuno (7:00 am)</b><br>Por orden de llegada en el comedor.<br><br><b>🍛 Almuerzo (12:00 pm)</b><br>• Ticket presencial: se entrega en el comedor, Puerta 1, Fac. de Psicología.<br>• Ticket virtual: desde las 9:00 am en la app Portal UNMSM.<br><br><b>🌙 Cena (5:00 pm)</b><br>• Por orden de llegada en el comedor.<br>• Ticket virtual: desde las 3:00 pm en la app Portal UNMSM." },
   { id: "biblioteca", titulo: "Bibliotecas", ico: "book", texto: "Como la Biblioteca Central Pedro Zulen. Para ingresar necesitas tu carné de biblioteca; aquí se explicaría cómo obtenerlo." },
-  { id: "deporte", titulo: "Deportes y actividades", ico: "ball", texto: "Hay equipos deportivos y actividades estudiantiles a los que puedes unirte para integrarte y conocer gente." },
-  { id: "tramites", titulo: "Oficinas de trámites", ico: "doc", texto: "Ubicación de las oficinas de tu facultad y de los servicios administrativos más consultados." }
+  { id: "deporte", titulo: "Deportes y actividades", ico: "ball", texto: "Hay equipos deportivos y actividades estudiantiles a los que puedes unirte para integrarte y conocer gente." }
 ];
 
 const RUTAS_EXTERNO = {
@@ -1536,7 +1535,7 @@ function handleServiceClick(id) {
     showTransportMenu();
   } else if (id === 'biblioteca') {
     showBibliotecaMenu();
-  } else if (id === 'comedor' || id === 'deporte' || id === 'tramites') {
+  } else if (id === 'comedor' || id === 'deporte') {
     mapPanelContainer.innerHTML = `
       <div class="coming-soon">
         <h4>Próximamente</h4>
