@@ -1093,6 +1093,11 @@ const ICONS = {
 
 /* ===== Visor de PDFs ===== */
 function abrirPDF(url, titulo) {
+  if (url.includes('embeddedfolderview') || url.includes('/folders/')) {
+    const driveUrl = url.replace('embeddedfolderview?id=','drive/folders/').replace('#list','');
+    window.open(driveUrl, '_blank');
+    return;
+  }
   const modal = document.getElementById('pdf-modal');
   const frame = document.getElementById('pdf-frame');
   const title = document.getElementById('pdf-title');
