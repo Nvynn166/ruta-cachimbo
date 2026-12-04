@@ -1511,8 +1511,17 @@ $("#q").addEventListener("input", e => {
 });
 
 /* ===== Init ===== */
+// 1. Quitamos el scroll automático del navegador al recargar
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+// 2. Cargamos los datos y la ruta
 { const a = store.get("acad", {}); acad.fac = a.fac || null; acad.esc = a.esc || null; }
 renderAcad(); renderGuias(); renderServicios(); renderSesiones(); initMentores(); route();
+
+// 3. Forzamos a que suba hasta arriba 1 milisegundo después de cargar
+setTimeout(() => { window.scrollTo(0, 0); }, 1);
 </script>
 </body>
 </html>
